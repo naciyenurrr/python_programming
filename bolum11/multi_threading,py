@@ -1,0 +1,32 @@
+import time
+import threading
+
+def calculate_square(numbers):
+    print("Sayıların kareleri hesaplanıyor:")
+    for i in numbers:
+        time.sleep(0.3)
+        print("Kare:", i * i)
+
+def calculate_cube(numbers):
+    print("Sayıların küpleri hesaplanıyor:")
+    for i in numbers:
+        time.sleep(0.3)
+        print("Küp:", i * i * i)
+
+sayilar = [3, 5, 8, 9, 5, 25]
+
+t = time.time()
+
+# Thread'leri oluştur
+t1 = threading.Thread(target=calculate_square, args=(sayilar,))
+# virgülü tuple şeklinde göndermemiz gerktiği için koyuyoruz
+t2 = threading.Thread(target=calculate_cube, args=(sayilar,))
+
+# Thread'leri başlat
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+
+print("İşlem tamamlandı:", time.time() - t)

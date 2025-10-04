@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "title": "Macbook Pro",
+    "price": "90000"
+  },
+  {
+    "id": 2,
+    "title": "Macbook Air",
+    "price": "80000"
+  },
+  {
+    "id": 3,
+    "title": "samsung",
+    "price": 50000
+  }
+]
